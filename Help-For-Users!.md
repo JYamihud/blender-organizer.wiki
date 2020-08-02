@@ -36,7 +36,8 @@ If you don't have git you can install it using
 
 ### Installing graphically
 Download the ZIP and unpack it.
-!!! ExampleDownloadZip.jpg
+
+![](https://raw.githubusercontent.com/JYamihud/updates-manager/master/WikiPics/Blender-Organizer/ExampleDownloadZip.jpg)
 
 
 ### Configure Before Running
@@ -62,14 +63,14 @@ If you you have python2 installed and you are in the right folder do:
 ### Trouble-Shooter
 If you run the organizer and you see the Trouble-Shooter in the terminal. Probably you are missing some key python-modules on your system. It will explain you step by step how to install what's missing. 
 
-!!! ExampleTroubleShooter.jpg
+![](https://raw.githubusercontent.com/JYamihud/updates-manager/master/WikiPics/Blender-Organizer/ExampleTroubleShooter.jpg)
                                                                  
 
 _Note: This feature could become outdated very quickly. If something doesn't work or problem proceeds even after installing the packages. We need to know. So contact us ether in Issues on git-hub or even better in the [Telegram Group.](https://t.me/blenderorganizer)_
 
 ### Snapping Organizer To Menu
 
-!!! ExampleSnappingOnUnityDesktop.jpg
+![](https://raw.githubusercontent.com/JYamihud/updates-manager/master/WikiPics/Blender-Organizer/ExampleSnappingOnUnityDesktop.jpg)
 
 Okay the organizer is running and everything is good. But you don't like that you need to open a terminal every time you want to use it. On Ubuntu 16.04 (One I use currently) on the Unity Desktop environment you could just select Lock To Launcher by clicking on the app icon with the right mouse button. And it would do the job for you.
 
@@ -85,7 +86,7 @@ On my system the configuration files (.desktop) are stored at
 
 Also keep in mind that on your Distribution or your particular Desktop Environment the location of this folder can be something else. But if you explore for a bit you will find it. It's hard to mistaken it for something else.
 
-!!! ExampleDotDesktop.jpg
+![](https://raw.githubusercontent.com/JYamihud/updates-manager/master/WikiPics/Blender-Organizer/ExampleDotDesktop.jpg)
 
 You will see there a bunch of files all ending by .desktop. And if you try double clicking the file it will ether open some kind a program. Or tell you something like `The application launcher “File.desktop” has not been marked as trusted. If you do not know the source of this file, launching it may be unsafe.`
 That means you found the folder.
@@ -190,7 +191,7 @@ And sometimes you might see `highscores.snake`. Please don't tell anybody.
 
 ### UI Layout
 
-!!! ExampleAnalytics.jpg
+![](https://raw.githubusercontent.com/JYamihud/updates-manager/master/WikiPics/Blender-Organizer/ExampleAnalytics.jpg)
 
 So let's look a the Analytics window first. Because it's the one you start the Blender-Organizer with. If you have a fresh install you probably have in the Schedules box a few already scheduled things. They are highlighted in Blue because they are not actually for today. But for the current day what ever it might be. 
 
@@ -298,3 +299,131 @@ _Disclaimer! I'm not a math expert so if you know a better way to calculate thin
 ### Story editor
 
 Let's talk about the beast that is story editor.
+
+![](https://raw.githubusercontent.com/JYamihud/updates-manager/master/WikiPics/Blender-Organizer/ExampleStoryEditor.jpg)
+
+You can imagine Story Editor as some kind a Node system. And it's something like a node system. But not quite. In the Story Editor you are not creating a little program like let's say in the Node Editor in Blender. Story Editor is a visual approach to writing scripts.
+
+There is an approach  that tells people to write each scene on a card and then you can put those cards on a wall in an order that will make sense to you. You can use thread to connect things together and making a complex and deep story.
+
+For the sake of simplicity. Instead of calling them Nodes. Story Editor refers to those peaces of data as Events. Events in a story world. Not the computer world. To get down to it you have 4 layers of the Event thing.
+
+      EVENT|
+           |SCENE|
+           |     |SHOT|
+           |     |    | ITEM
+
+In the your scrip you can have as many Event as you like. In each event as Many scenes as you like. In any scene as Many shots as you like. In any shot as many items ( assets ) as you like.
+
+I'm going to refer to assets as items from now on. Because it's how they are represented in the Story Editor.
+
+So basically Event is a block of text. A node so to speak that you can move anywhere in the space of the Story Editor. You can conceptualize the space in some useful to you way. I like to imagine the X axis as the time in the wold of the film. And Y as some kind a location separation. 
+
+You have the arrows, or the connection between the nodes. That will act as the edit of the film. So if you want to make something as complex as Memento where it's a ballet of inter-cutting between forward moving parts and backward moving parts. And the movie ends in the middle of the story. You can do it in story editor very simply.
+
+Because it's easy to connect and disconnect scenes from each other. You can store multiple versions of each scene at ones in the same file. Basically having access to everything you need to write a story.
+
+Let's talk about the tool bar with icons on the top left. I gonna go from the left to the right what each of them does.
+
+`Event` adds event to the story editor space. Automatically creates a scene. `N`
+
+`Arrow` connects events to one another to create a narrative from individual scenes. It connects scenes together. Not events. If event is empty of scenes it wont connect to nothing. `A`
+
+`Split` if you have more then one scene in one even. This will chop the event into 2 parts of your choice at the edges of the scenes. `K`
+
+`Marker` similar to markers in Time-line in Blender. Makes a vertical line. `M`
+
+`Item` Makes a link to an item right in the space of the story editor. `L`
+
+`Image` Makes a link to an image right in the space of the story editor. `I`
+
+Inside the event to make a scene there is a simple code structure. It's something like HTML. `<scene>"Name of the scene" Text of the scene </scene>`
+You will be presented with this kind a thing right away when making a new event. If you want to add another scene to the event open a new `<scene>` after closing the previous one. 
+
+For shots, items, images and dialogues you have a little tool bar in the event editor. `Mark Shot`, `Mark Item`, `Dialogue`, `Insert Image`.
+Those will do the coding for you. Shot and Item are not too far away from the scene. `<scene>"Name of the scene" <shot>"Name of the shot" <item>"/dev/chr/Johnny"Johnny</item> is walking down the street.</shot> </scene>`
+
+Note the names of the shot and the scene are happening with in the " ". Those 2 names will be referenced to make the folders in the `rnd` folder.
+
+`<scene>"Scene_1"<shot>"Shot_1" Text of the shot</shot></scene>` will make a folder `/rnd/Scene_1/Shot-1`
+
+Now this is not happening automatically so you could be free to write as many drafts and treatments as you'd like. But in the menu on the right if you have a shot without a folder it will have a button `Generate Shot's Folders` after click which the folder will be generated.
+
+Note also that Story Editor doesn't track if you have a given name of a scene of a shot present in any other place. So If you set the same names it will result in the same folder combination you will just have a link to the same folder from 2 different scenes. So if it happened now you know why.
+
+To make the analytics algorithm to count the scene as a part of the movie. ( Because you might have a large amount of drafts or cut scenes still present in the story editor space ) you need to connect the first scene to the Starting event. And the last Scene to the End Event. This way the blender-organizer will know that those scenes are actually the parts it needs to calculate.
+
+If you want to see only the scenes percentage. Not the whole project. There is a progress bar on top of the Story Editor window. 
+
+We already discussed the folders in each shot `storyboard`, `opengl`, `test_rnd`, `rendered`, `extra`. So let's talk about the blend files and what you can do with them.
+
+To add a blend file to the shot there is a button called `Add New Blend File` which will copy `/py_data/new_file/empty.blend` into the shot's folder with a name you will choose.
+
+Every blender file apart from an ability to open them by clicking on the thumbnail has 3 little buttons on the side.
+
+`Render` that's designed to render animation. About that later.
+
+`Copy` that will basically copy the blend file to paste it into another shot. ( above the `Add New Blend File` will appear the paste button )
+
+`Link` to link finished assets into the blend file.
+
+You can have as many .blend files in the shot as your computer can handle.
+
+Let's talk about the render button.
+
+So the first movie that was done on Blender-Organizer "I'm Not Even Human" started on 2 very cheap, slow laptops. There was no graphics card. There was a lot of over heating. And everything was just too terrible. Few couple of shots of the movie ( the first scene ) was rendered a standard way. Using a built in Blender normal Render Animation. And even tho I was smart and used images for the output. Computer couldn't handle it and Blender was crashing in the middle. Sometimes one or two frames would render out and crash.
+
+It meant a couple of things.
+* I couldn't put it overnight.
+* I need to constantly maintain it.
+* It was a nightmare.
+
+So I started experimenting. Lowering poly-counts. Lowering resolution, samples. Maybe I even got a couple of frames more then usually. But the problem persisted. 
+
+In blender there is a mode to run blender without the UI. It you use blender from terminal you can do `blender -b` and it's going to start without UI. You can look at `blender --help` to see a complete list of commands that you can use when you start it on the background. Including rendering.
+
+Running a normal render animation like that has the same issues. To instead I've written a script that checks if a frame appeared in the folder and if not. Do it again. Even tho some frames were rendering twice. I could not put it over night. And it was a inception of the current render function in the Blender-Organizer.
+
+When you click it. You have a basic UI. Start frame , end frame. File format, folder destination. And when you click render. It runs this bullet proof algorithm that will persist at making sure you have all the frames and nothing is crashed.
+
+![](https://raw.githubusercontent.com/JYamihud/updates-manager/master/WikiPics/Blender-Organizer/ExampleRenderer.jpg)
+
+Let's talk about every function in a little detail.
+
+`Tutorial` will open a video explaining how to use the renderer.
+
+`Start` `End` Are the start and end frames of your animation. Click the little blender icon to retrieve the numbers from the blendfile.
+
+`Format` choose a file format of the render. Options `jpg`, `png`, `exr`, `hdr`.
+
+`Folder`, choose a folder to where to render. Options `storyboard`, `opengl`, `test_rnd`, `rendered` or Custom folder.
+
+`CPU/GPU Split` Will split the render between CPU and GPU based on the fraction below. If your GPU is roughly the same speed and CPU it's fine to keep the fraction at 50%. But if GPU is way faster. Slight the slider a little toward GPU. This setting will create 2 additional blend-files which are copies of the one you clicked to render. One will be setup to CPU and the other one to GPU. And they will render at the same time. Note this function doesn't work yet with Render Lists.
+
+`Delete Frames Before Rendering` we've talked about the nature of the algorithm to always check for missing frames. So if you made a change in the file and want to re-render it. The algorithm will find no missing files. Since they are already exist. And will call the render finished before even starting. If you want to instead do render from scratch. If you check this box and hit render it will first of all wipe the folder clean of any file. So be careful when using on Custom Folder. Or anywhere really. 
+
+`Use Render Lists` so this is an interesting feature.  Let's say you have a sequence of short shots. And you want them all to be done overnight. You could put one rendering and then another. But then it's the same problem as in the beginning with crashing. You will need to constantly manage it. So render lists are like playlists in media players. You can add a bunch of files into a render list. And then execute the whole render list.
+To make it use the `Just Save`  instead of `Render` because you don't want to start the render until you've added all of the files. And on the top panel on the right side you have a bigger render icon. It's render lists. There is a big render button to launch all of the files one after the other.
+
+Beside that button there is a button that opens the sequence editor file and a script previewer. That let's you read the script in the order of the connections. Or export it into a LibreOffice document for printing and other things.
+
+
+### Items tabs. (Characters, Vehicles, Locations, Objects)
+
+They are relatively straight forward. A folder type menu with a list of your item of a specific category. And add button to add new items. 
+
+When you enter an Item. You have a preview, list of blender files and previews of all 3 folders (Renders, References and Textures) right in the frame. 
+
+Beside the preview there are some buttons I want you to pay attention to.
+
+`Folder` will open the folder of the current item.
+
+`Checklist` will open the checklist of the current item.
+
+`And New Blend File` will add new blender file.
+
+`Configure Item` will generate the `ast` blend file and configure the file for linking.
+
+`Refresh` will show refresh the folders in case new files appear.
+
+`Edit Preview` will change the item's thumbnail. So you could see what's inside in the list.
