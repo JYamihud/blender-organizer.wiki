@@ -57,7 +57,7 @@ You can install it using:
 
 `sudo apt-get install python2`
 
-If you you have python2 installed and you are in the right folder do:
+If you have python2 installed and you are in the right folder do:
 
 `python2 blender-organizer.py` _Note: that if you renamed blender-organizer.py to something else. Type that name you've called it instead._
 ### Trouble-Shooter
@@ -117,7 +117,7 @@ Now let's make it clear ( in case we gonna use international or weird symbols ) 
 
 `Encoding=UTF-8`
 
-Now you maybe already understood that we going to copy the whole file. And change a couple of things. _BTW do not copy from this page. I had to fight the the git hub syntax to make it show up as a code for a whole thing. Better copy from the one in the folder. Or copy line by line._
+Now you maybe already understood that we going to copy the whole file. And change a couple of things. 
 
 What we care about are `Name=`, `Icon=`, `Path=`, `Exec=` and we want to delete the `OnlyShowIn=Unity;` because if you are using Unity you probably will not need to do this to begin with.
 
