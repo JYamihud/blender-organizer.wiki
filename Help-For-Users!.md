@@ -74,7 +74,9 @@ _Note: This feature could become outdated very quickly. If something doesn't wor
 
 Okay the organizer is running and everything is good. But you don't like that you need to open a terminal every time you want to use it. On Ubuntu 16.04 (One I use currently) on the Unity Desktop environment you could just select Lock To Launcher by clicking on the app icon with the right mouse button. And it would do the job for you.
 
-Unfortunately most newer desktop environments do not have something like this in their features. Gnome is a very good example of this. If the software is not configured properly it will not do it for you.
+I've checked the new Gnome installation. (August 2020) and it worked as well.
+
+Unfortunately most some desktop environments do not have something like this in their features. 
 
 So I gonna quickly make a tutorial of how to configure a software to the software menu, or the favorites tab. And it's not only for organizer. You can do anything like this. Any file basically can be run as a software. You could put your favorite movie into your favorite tab on Gnome using it. And it will just work.
 
@@ -130,6 +132,9 @@ At `Path=` put the folder where the file is. Your project folder. The folder whe
 At `Exec=` put the command you type in terminal to start your file. `python2 blender-organizer.py` , `vlc ImNotEvenHuman.mp4`
 
 And then save it into the folder you found with a .desktop in the end. And search for it in your application menu.
+
+On some desktop environments you will have to right click on the .desktop file and under `Permission` check the box that says` Allow executing file as program`. 
+
 
 _If it doesn't work contact me in the [Telegram Group.](https://t.me/blenderorganizer)_
 
@@ -201,7 +206,9 @@ There are there as a little tutorial /  reminder so you would not forget to setu
 
 You can see on the image above in Bright Green "Deadline Settings". It's the start and end dates for the project. The performance value in the center is comparing percentage of the time passed to the percentage of the project done. If you below 100% performance it means you are not doing well. And you need to speed up or extend the Deadline.
 
-Now the green and red line graph is the Performance graph during the duration of the project. In the example given you can see that I was not doing well._ "In the red zone"_ and then doing very well _"In the green zone"_. To make the movie by the deadline, keep yourself in the green zone. Or in other words, keep performance 100% or more.
+Now the green and red line graph is the Pulse graph that compares percentages between a given day and a previous day. The pulse graph is there to help you stay motivated. If it becomes flat it will be colored red. Means little to no actual progress is happening in the time frame. 
+Every bit spike in the graph will be marked with a star. Making you understand where you've done a good job. I've made so the titles that say how good a given part is are chosen at random. So you would not feel bored looking at the analytics. You can refresh the analytics multiple times and see how the words actually change.
+
 
 The graph on the bottom is the map graph. It's basically the same as the big graph. But showing the whole period between the Start and the Deadline. 
 
@@ -256,6 +263,8 @@ In this case you have
          Task 10  -   0%
 
 Now if you add a sub-task into a task. The particular task becomes a kind a checklist of it's own. This allows making a very dynamic checklist. You can have 2 tasks. One having little amount of sub-tasks on non at all. And the other containing a complex tree of sub-tasks. And those 2 each hold 50% value for the whole checklist.
+
+So if you have a checklist with 10 tasks and 4 of them are checked. And one of them has 2 sub-tasks. From which 1 of them is checked. The one task will be 50%. Resulting in the whole checklist being 45%. You can put up to 999 levels of sub-tasks. (it's a python recursion limit)
 
          45%
          
